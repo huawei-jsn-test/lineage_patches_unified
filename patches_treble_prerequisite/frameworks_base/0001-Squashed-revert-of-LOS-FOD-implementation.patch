@@ -344,19 +344,18 @@ index 27aef8089a8..52cc4bd481a 100644
      }
  
 diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java b/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java
-index 4f644784974..8e5f128143d 100644
+index 66f225390c2..120769dece0 100644
 --- a/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java
 +++ b/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java
-@@ -106,8 +106,6 @@ import com.android.systemui.util.RingerModeTracker;
+@@ -106,7 +106,6 @@ import com.android.systemui.util.RingerModeTracker;
  
  import com.google.android.collect.Lists;
  
 -import lineageos.app.LineageContextConstants;
--
+ import lineageos.providers.LineageSettings;
+ 
  import java.io.FileDescriptor;
- import java.io.PrintWriter;
- import java.lang.ref.WeakReference;
-@@ -312,7 +310,6 @@ public class KeyguardUpdateMonitor implements TrustManager.TrustListener, Dumpab
+@@ -314,7 +313,6 @@ public class KeyguardUpdateMonitor implements TrustManager.TrustListener, Dumpab
      };
  
      private final Handler mHandler;
@@ -364,7 +363,7 @@ index 4f644784974..8e5f128143d 100644
  
      private final Observer<Integer> mRingerModeObserver = new Observer<Integer>() {
          @Override
-@@ -1696,9 +1693,6 @@ public class KeyguardUpdateMonitor implements TrustManager.TrustListener, Dumpab
+@@ -1701,9 +1699,6 @@ public class KeyguardUpdateMonitor implements TrustManager.TrustListener, Dumpab
              }
          };
  
@@ -374,7 +373,7 @@ index 4f644784974..8e5f128143d 100644
          // Since device can't be un-provisioned, we only need to register a content observer
          // to update mDeviceProvisioned when we are...
          if (!mDeviceProvisioned) {
-@@ -1862,8 +1856,7 @@ public class KeyguardUpdateMonitor implements TrustManager.TrustListener, Dumpab
+@@ -1893,8 +1888,7 @@ public class KeyguardUpdateMonitor implements TrustManager.TrustListener, Dumpab
              return;
          }
          mHandler.removeCallbacks(mRetryFingerprintAuthentication);

@@ -10,15 +10,14 @@ Change-Id: I8a586163eca93ae3c5bd968d1e7ddbf994ddcc91
  1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/services/core/java/com/android/server/biometrics/fingerprint/FingerprintService.java b/services/core/java/com/android/server/biometrics/fingerprint/FingerprintService.java
-index a90fee6788a..7ab2a44bcc0 100644
+index a90fee6788a..f90223d96b7 100644
 --- a/services/core/java/com/android/server/biometrics/fingerprint/FingerprintService.java
 +++ b/services/core/java/com/android/server/biometrics/fingerprint/FingerprintService.java
-@@ -661,7 +661,13 @@ public class FingerprintService extends BiometricServiceBase {
+@@ -661,7 +661,12 @@ public class FingerprintService extends BiometricServiceBase {
                  final Fingerprint fingerprint =
                          new Fingerprint(getBiometricUtils().getUniqueName(getContext(), groupId),
                                  groupId, fingerId, deviceId);
 -                FingerprintService.super.handleEnrollResult(fingerprint, remaining);
-+
 +                int remaining2 = remaining;
 +                String fp = android.os.SystemProperties.get("ro.vendor.build.fingerprint");
 +                if(fp != null && (fp.contains("starlte") || fp.contains("star2lte") || fp.contains("starqlte") || fp.contains("star2qlte")))
@@ -27,7 +26,7 @@ index a90fee6788a..7ab2a44bcc0 100644
 +                FingerprintService.super.handleEnrollResult(fingerprint, remaining2);
              });
          }
- 
+
 -- 
 2.34.1
 
