@@ -9,12 +9,12 @@ Change-Id: I8be38daa7c80fdb61e9209f12215e6daea171d03
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/services/core/java/com/android/server/biometrics/fingerprint/FingerprintService.java b/services/core/java/com/android/server/biometrics/fingerprint/FingerprintService.java
-index 7ab2a44bcc0..def1a873590 100644
+index f90223d96b7..f36d4975da8 100644
 --- a/services/core/java/com/android/server/biometrics/fingerprint/FingerprintService.java
 +++ b/services/core/java/com/android/server/biometrics/fingerprint/FingerprintService.java
-@@ -663,8 +663,10 @@ public class FingerprintService extends BiometricServiceBase {
+@@ -662,8 +662,10 @@ public class FingerprintService extends BiometricServiceBase {
+                         new Fingerprint(getBiometricUtils().getUniqueName(getContext(), groupId),
                                  groupId, fingerId, deviceId);
- 
                  int remaining2 = remaining;
 +                int overrideSamsung = android.os.SystemProperties.getInt("persist.sys.phh.samsung_fingerprint", -1);
 +
