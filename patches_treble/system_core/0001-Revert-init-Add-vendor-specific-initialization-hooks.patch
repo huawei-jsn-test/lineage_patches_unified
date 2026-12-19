@@ -7,12 +7,12 @@ This reverts commit 7bc78d1354cd2e8df1ba693c627d5be39206e375.
 
 Change-Id: I0c3241ef3626bc989b34723e30b2339e4a62399d
 ---
- init/Android.bp           |  8 --------
+ init/Android.bp           |  9 ---------
  init/NOTICE               | 26 --------------------------
  init/property_service.cpp |  4 ----
  init/vendor_init.cpp      | 37 -------------------------------------
  init/vendor_init.h        | 33 ---------------------------------
- 5 files changed, 108 deletions(-)
+ 5 files changed, 109 deletions(-)
  delete mode 100644 init/vendor_init.cpp
  delete mode 100644 init/vendor_init.h
 
@@ -78,7 +78,7 @@ index 383d0f541..c5b1efa7a 100644
 -OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 -IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 diff --git a/init/property_service.cpp b/init/property_service.cpp
-index 42dd5afcb..cc5f58957 100644
+index 44b51c2cf..019955b16 100644
 --- a/init/property_service.cpp
 +++ b/init/property_service.cpp
 @@ -70,7 +70,6 @@
@@ -89,7 +89,7 @@ index 42dd5afcb..cc5f58957 100644
  
  using namespace std::literals;
  
-@@ -913,9 +912,6 @@ void PropertyLoadBootDefaults() {
+@@ -976,9 +975,6 @@ void PropertyLoadBootDefaults() {
          }
      }
  
@@ -98,7 +98,7 @@ index 42dd5afcb..cc5f58957 100644
 -
      property_initialize_ro_product_props();
      property_derive_build_fingerprint();
- 
+     property_initialize_ro_cpu_abilist();
 diff --git a/init/vendor_init.cpp b/init/vendor_init.cpp
 deleted file mode 100644
 index d3fd5ffe2..000000000
