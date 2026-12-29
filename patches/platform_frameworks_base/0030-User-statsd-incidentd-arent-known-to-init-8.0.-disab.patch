@@ -7,8 +7,8 @@ Subject: [PATCH 30/58] User statsd/incidentd arent known to init 8.0. disable
 Change-Id: I074654e194f764ffbc6961ff0ae304e36a9b5d1e
 ---
  cmds/incidentd/incidentd.rc | 10 +++++-----
- cmds/statsd/statsd.rc       | 18 +++++++++---------
- 2 files changed, 14 insertions(+), 14 deletions(-)
+ cmds/statsd/statsd.rc       | 26 +++++++++++++-------------
+ 2 files changed, 18 insertions(+), 18 deletions(-)
 
 diff --git a/cmds/incidentd/incidentd.rc b/cmds/incidentd/incidentd.rc
 index 9c16a1c52e8..cc20c936fda 100644
@@ -32,10 +32,10 @@ index 9c16a1c52e8..cc20c936fda 100644
  on post-fs-data
      # Create directory for incidentd
 diff --git a/cmds/statsd/statsd.rc b/cmds/statsd/statsd.rc
-index a98ecd586b4..564cf98d0a9 100644
+index 7056e007f2c..3f583764066 100644
 --- a/cmds/statsd/statsd.rc
 +++ b/cmds/statsd/statsd.rc
-@@ -12,15 +12,15 @@
+@@ -12,19 +12,19 @@
  # See the License for the specific language governing permissions and
  # limitations under the License.
  
@@ -45,6 +45,10 @@ index a98ecd586b4..564cf98d0a9 100644
 -    user statsd
 -    group statsd log
 -    writepid /dev/cpuset/system-background/tasks
+-    disabled
+-
+-on property:ro.statsd.enable=true
+-    start statsd
 -
 -on property:ro.statsd.enable=false
 -    stop statsd
@@ -54,6 +58,10 @@ index a98ecd586b4..564cf98d0a9 100644
 +#    user statsd
 +#    group statsd log
 +#    writepid /dev/cpuset/system-background/tasks
++#    disabled
++#
++#on property:ro.statsd.enable=true
++#    start statsd
 +#
 +#on property:ro.statsd.enable=false
 +#    stop statsd
@@ -61,5 +69,5 @@ index a98ecd586b4..564cf98d0a9 100644
  on post-fs-data
      # Create directory for statsd
 -- 
-2.25.1
+2.34.1
 
