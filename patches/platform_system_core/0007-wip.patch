@@ -77,7 +77,7 @@ index 721de7c47..dc51b12b9 100644
  }
  
 diff --git a/lmkd/lmkd.rc b/lmkd/lmkd.rc
-index 76b60558a..5a357ee84 100644
+index edfd6f35e..4b10db269 100644
 --- a/lmkd/lmkd.rc
 +++ b/lmkd/lmkd.rc
 @@ -1,7 +1,5 @@
@@ -85,7 +85,7 @@ index 76b60558a..5a357ee84 100644
      class core
 -    user lmkd
 -    group lmkd system readproc
-     capabilities DAC_OVERRIDE KILL IPC_LOCK SYS_NICE SYS_RESOURCE
+     capabilities DAC_OVERRIDE KILL IPC_LOCK SYS_NICE SYS_RESOURCE BLOCK_SUSPEND
      critical
      socket lmkd seqpacket 0660 system system
 diff --git a/rootdir/init.zygote32.rc b/rootdir/init.zygote32.rc
@@ -102,5 +102,5 @@ index bf3fb4217..0a67281ab 100644
      socket usap_pool_primary stream 660 root system
      onrestart write /sys/android_power/request_state wake
 -- 
-2.25.1
+2.34.1
 
